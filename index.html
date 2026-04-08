@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分子ペアリング・ラボ</title>
+  <meta name="description" content="食材が共有する揮発性香気成分からペアリングスコアを算出する科学的ツール">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景の粒子エフェクト -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="layout">
+
+    <!-- ヘッダー -->
+    <header class="header">
+      <div class="logo-wrap">
+        <span class="logo-glyph" aria-hidden="true">⚗</span>
+        <div>
+          <h1 class="logo-title">分子ペアリング・ラボ</h1>
+          <p class="logo-sub">MOLECULAR PAIRING LABORATORY</p>
+        </div>
+      </div>
+      <p class="header-caption">揮発性香気成分の共有が、食材の相性を決める</p>
+    </header>
+
+    <!-- 検索 -->
+    <section class="search-section">
+      <div class="search-wrap">
+        <input
+          id="ingredient-input"
+          list="ingredient-list"
+          class="search-input"
+          placeholder="食材名を入力（例: 蕎麦、黒トリュフ、セロリ）"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <datalist id="ingredient-list"></datalist>
+        <button id="analyze-btn" class="analyze-btn">
+          <span class="btn-label">分析する</span>
+          <span class="btn-icon" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="example-chips">
+        <span class="chip" data-ingredient="蕎麦">蕎麦</span>
+        <span class="chip" data-ingredient="セロリ">セロリ</span>
+        <span class="chip" data-ingredient="黒トリュフ">黒トリュフ</span>
+        <span class="chip" data-ingredient="生ハム">生ハム</span>
+        <span class="chip" data-ingredient="ズッキーニ">ズッキーニ</span>
+      </div>
+    </section>
+
+    <!-- スキャンライン（分析中アニメーション） -->
+    <div id="scan-bar" class="scan-bar hidden" aria-hidden="true"></div>
+
+    <!-- ウェルカム -->
+    <section id="welcome" class="welcome">
+      <div class="welcome-inner">
+        <p class="welcome-icon" aria-hidden="true">🔬</p>
+        <h2 class="welcome-title">科学が証明する"本当の相性"</h2>
+        <p class="welcome-body">Bernard Lahousse のフードペアリング理論に基づき、<br>食材の揮発性香気成分（VOC）の共有度からスコアを算出します。<br>1,000年続く伝統料理が分子レベルで証明される瞬間を体験してください。</p>
+        <p class="welcome-hint">上の入力欄に食材名を入力して「分析する」を押してください</p>
+      </div>
+    </section>
+
+    <!-- 無料結果 -->
+    <section id="free-results" class="results hidden">
+      <div class="results-meta">
+        <div>
+          <h2 id="result-title" class="results-title"></h2>
+          <p class="results-subtitle">架橋分子スコアの上位3食材（全10件のプレビュー）</p>
+        </div>
+        <span class="badge-free">FREE</span>
+      </div>
+      <div id="cards-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- プレミアムゲート -->
+    <section id="premium-gate" class="premium hidden">
+      <div class="premium-header">
+        <h2 class="results-title">ミシュランスタイル完全レポート</h2>
+        <span class="badge-premium">PREMIUM</span>
+      </div>
+      <div class="premium-wrapper">
+        <pre id="michelin-preview" class="michelin-text blurred" aria-hidden="true"></pre>
+        <div class="cta-card">
+          <p class="cta-eyebrow">このレポートに含まれるもの</p>
+          <ul class="cta-list">
+            <li>架橋分子の香り・化学的役割の詳細</li>
+            <li>ミシュランスタイルの料理提案</li>
+            <li>トップ10ペアリング完全ランキング</li>
+          </ul>
+          <a id="note-link" href="https://note.com/yuseiyute/portal" class="cta-btn primary" target="_blank" rel="noopener">
+            noteマガジンで読む
+            <small>月額980円 · いつでも解約可</small>
+          </a>
+          <a id="consult-link" href="mailto:spiderclimb04@gmail.com?subject=%E5%80%8B%E5%88%A5%E8%A8%BA%E6%96%AD%E7%94%B3%E8%BE%BC&body=%E9%A3%9F%E6%9D%90%E5%90%8D%EF%BC%9A" class="cta-btn secondary" target="_blank" rel="noopener">
+            シェフ向け個別PDF診断
+            <small>5,000〜15,000円 · 完全カスタム</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- エラー表示 -->
+    <div id="error-msg" class="error-msg hidden" role="alert"></div>
+
+    <footer class="footer">
+      <p>分子ペアリング理論: Bernard Lahousse の食品ペアリング研究に基づく &nbsp;·&nbsp; 登録食材 75種</p>
+    </footer>
+
+  </div><!-- /.layout -->
+
+  <!-- DB → エンジン → アプリ の順で読み込む -->
+  <script src="lib/ingredient_db.js"></script>
+  <script src="lib/pairing_engine.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
